@@ -1,0 +1,1081 @@
+
+/* ==========================================
+   IOT ERROR DETECTION
+   CYBERSECURITY COMMAND CENTER
+========================================== */
+
+:root {
+    --background: #05090b;
+    --panel: #0b1215;
+    --panel-light: #101b20;
+
+    --neon-green: #00ff88;
+    --neon-cyan: #00e5ff;
+    --neon-purple: #b58aff;
+
+    --danger: #ff405c;
+    --success: #00ff88;
+
+    --text: #e5f4f2;
+    --muted: #77918d;
+
+    --border: rgba(0, 255, 136, 0.18);
+
+    --glow-green:
+        0 0 8px rgba(0, 255, 136, 0.5),
+        0 0 20px rgba(0, 255, 136, 0.15);
+
+    --glow-cyan:
+        0 0 8px rgba(0, 229, 255, 0.5);
+}
+
+
+/* ==========================================
+   GLOBAL RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(0, 255, 136, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 255, 136, 0.025) 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            circle at top,
+            #10201c 0%,
+            #05090b 48%,
+            #020405 100%
+        );
+
+    background-size:
+        35px 35px,
+        35px 35px,
+        cover;
+
+    color: var(--text);
+
+    font-family: "Segoe UI", Consolas, monospace;
+
+    padding: 35px 5%;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 35px;
+
+    border-bottom: 1px solid var(--border);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 255, 136, 0.06),
+            transparent
+        );
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    max-width: 1450px;
+    margin: 0 auto 25px;
+}
+
+.system-label,
+.system-version {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+header h1 {
+    color: var(--neon-green);
+    font-size: clamp(25px, 4vw, 44px);
+    letter-spacing: 5px;
+    font-weight: 900;
+    text-shadow: var(--glow-green);
+    margin-bottom: 12px;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+#connection-status {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 9px 18px;
+
+    border: 1px solid var(--neon-green);
+    border-radius: 4px;
+
+    color: var(--neon-green);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+
+    box-shadow: var(--glow-green);
+    transition: 0.3s;
+}
+
+#connection-status.transmitting {
+    color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+    animation: pulse 1s infinite;
+}
+
+#connection-status.status-online {
+    color: var(--neon-green);
+}
+
+#connection-status.status-error {
+    color: var(--danger);
+    border-color: var(--danger);
+    box-shadow: 0 0 12px rgba(255, 64, 92, 0.4);
+}
+
+
+/* ==========================================
+   MAIN GRID
+========================================== */
+
+main {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+
+    max-width: 1450px;
+    margin: auto;
+
+    align-items: stretch;
+}
+
+
+/* ==========================================
+   PANELS
+========================================== */
+
+.panel {
+    position: relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(16, 27, 32, 0.97),
+            rgba(5, 12, 15, 0.98)
+        );
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    padding: 26px;
+    overflow: hidden;
+
+    transition: 0.3s;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+.panel::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--neon-green),
+            transparent
+        );
+
+    opacity: 0.7;
+}
+
+.panel:hover {
+    border-color: rgba(0, 255, 136, 0.45);
+
+    box-shadow:
+        0 12px 35px rgba(0, 255, 136, 0.07);
+}
+
+.panel h2 {
+    color: var(--neon-green);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 23px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+
+/* ==========================================
+   FORM ELEMENTS
+========================================== */
+
+label {
+    display: block;
+    color: var(--neon-cyan);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 20px 0 10px;
+}
+
+textarea,
+select {
+    width: 100%;
+
+    background: #050b0e;
+    color: var(--neon-green);
+
+    border: 1px solid rgba(0, 255, 136, 0.25);
+    border-radius: 5px;
+
+    padding: 15px;
+
+    font-family: Consolas, monospace;
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.25s;
+}
+
+textarea {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+select {
+    cursor: pointer;
+}
+
+select option {
+    background: #081114;
+    color: var(--neon-green);
+}
+
+textarea:focus,
+select:focus {
+    border-color: var(--neon-green);
+    box-shadow: var(--glow-green);
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+button {
+    display: block;
+    width: 100%;
+
+    margin-top: 25px;
+    padding: 15px;
+
+    background: transparent;
+    color: var(--neon-green);
+
+    border: 1px solid var(--neon-green);
+    border-radius: 5px;
+
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    background: var(--neon-green);
+    color: #020807;
+    box-shadow: var(--glow-green);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.secondary-button {
+    max-width: 220px;
+    margin-left: auto;
+    color: var(--danger);
+    border-color: var(--danger);
+    font-size: 10px;
+}
+
+.secondary-button:hover {
+    color: white;
+    background: var(--danger);
+    box-shadow: 0 0 12px rgba(255, 64, 92, 0.4);
+}
+
+
+/* ==========================================
+   RESULTS
+========================================== */
+
+.result,
+.detection-result {
+    background: rgba(0, 0, 0, 0.3);
+
+    border: 1px solid rgba(0, 229, 255, 0.12);
+    border-radius: 6px;
+
+    padding: 16px;
+    margin-bottom: 14px;
+
+    transition: 0.25s;
+}
+
+.result:hover,
+.detection-result:hover {
+    border-color: rgba(0, 229, 255, 0.4);
+}
+
+.result h3,
+.detection-result h3 {
+    color: var(--neon-cyan);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.result p,
+.detection-result p {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.detection-result small {
+    display: block;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   ERROR HIGHLIGHTING
+========================================== */
+
+.error-char {
+    display: inline-block;
+    color: #ff657a;
+    background: rgba(255, 64, 92, 0.18);
+    border-bottom: 2px solid var(--danger);
+    padding: 1px 3px;
+    border-radius: 3px;
+    text-decoration: line-through;
+    font-weight: bold;
+}
+
+.new-char {
+    display: inline-block;
+    color: #00ff9d;
+    background: rgba(0, 255, 136, 0.18);
+    border-bottom: 2px solid var(--neon-green);
+    padding: 1px 3px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+}
+
+.legend-red {
+    background: var(--danger);
+}
+
+.legend-green {
+    background: var(--neon-green);
+}
+
+
+/* ==========================================
+   DETECTION STATUS
+========================================== */
+
+.status-pass {
+    color: var(--success) !important;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(0, 255, 136, 0.4);
+}
+
+.status-error {
+    color: var(--danger) !important;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255, 64, 92, 0.4);
+}
+
+.correction-report {
+    padding: 15px;
+    margin-top: 18px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: rgba(0, 255, 136, 0.025);
+}
+
+.correction-report h3 {
+    color: var(--neon-cyan);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.correction-item {
+    padding: 10px 0;
+    border-top: 1px solid rgba(0, 255, 136, 0.08);
+}
+
+.correction-item strong {
+    color: var(--neon-green);
+    font-size: 11px;
+}
+
+.correction-item p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin-top: 5px;
+}
+
+
+/* ==========================================
+   TRANSMISSION LOG
+========================================== */
+
+.log-header,
+.log-entry {
+    display: grid;
+    grid-template-columns: 85px minmax(0, 1fr) 85px;
+    align-items: center;
+    gap: 10px;
+}
+
+.log-header {
+    padding: 12px 10px;
+    color: var(--neon-cyan);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    border-bottom: 1px solid var(--border);
+}
+
+#transmission-log {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.log-entry {
+    padding: 13px 10px;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.08);
+    font-size: 10px;
+    animation: logAppear 0.3s ease;
+}
+
+.log-entry span:first-child {
+    color: var(--muted);
+    font-family: Consolas, monospace;
+}
+
+.log-entry span:nth-child(2) {
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.log-success {
+    color: var(--neon-green);
+    font-weight: bold;
+}
+
+.log-error {
+    color: var(--danger);
+    font-weight: bold;
+}
+
+.log-pending {
+    color: var(--neon-cyan);
+    font-weight: bold;
+}
+
+.log-neutral {
+    color: var(--muted);
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   05 / STATISTICS
+========================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    min-width: 0;
+    padding: 22px 18px;
+
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    transition: 0.25s;
+}
+
+.stat-card:hover {
+    border-color: var(--neon-green);
+    box-shadow: var(--glow-green);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.stat-card strong {
+    color: var(--neon-cyan);
+    font-size: clamp(24px, 3vw, 34px);
+    overflow-wrap: anywhere;
+}
+
+.stat-card strong.green {
+    color: var(--neon-green);
+}
+
+.stat-card strong.red {
+    color: var(--danger);
+}
+
+.stat-subtitle {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+
+/* ==========================================
+   06 / NETWORK VISUALIZATION
+========================================== */
+
+.network-flow {
+    display: grid;
+    grid-template-columns: minmax(100px, 1fr) minmax(45px, 0.7fr) minmax(100px, 1fr) minmax(45px, 0.7fr) minmax(100px, 1fr);
+    align-items: center;
+    gap: 10px;
+}
+
+.network-node {
+    min-width: 0;
+    min-height: 165px;
+    padding: 18px 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    transition: 0.3s;
+}
+
+.node-icon {
+    color: var(--neon-green);
+    font-size: 32px;
+    text-shadow: var(--glow-green);
+}
+
+.network-node strong {
+    color: var(--text);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.network-node small {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.node-state {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.network-node.node-active {
+    border-color: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-3px);
+}
+
+.network-node.node-active .node-state {
+    color: var(--neon-cyan);
+}
+
+.network-node.node-complete {
+    border-color: var(--neon-green);
+}
+
+.network-node.node-complete .node-state {
+    color: var(--neon-green);
+}
+
+.network-connection {
+    position: relative;
+    text-align: center;
+}
+
+.connection-line {
+    height: 2px;
+    width: 100%;
+    background: rgba(0, 255, 136, 0.2);
+    transition: 0.3s;
+}
+
+.network-connection span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 12px;
+}
+
+.network-connection.connection-active .connection-line {
+    background: var(--neon-green);
+    box-shadow: var(--glow-green);
+}
+
+.packet-dot {
+    position: absolute;
+    top: -4px;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--neon-green);
+    opacity: 0;
+}
+
+.connection-active .packet-dot {
+    opacity: 1;
+    animation: packetMove 0.7s ease-in-out;
+}
+
+.network-message {
+    color: var(--neon-green);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+
+/* ==========================================
+   07 / PERFORMANCE ANALYTICS
+========================================== */
+
+.analytics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.analytics-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.analytics-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.analytics-heading strong {
+    color: var(--text);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.analytics-heading span {
+    color: var(--neon-green);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.progress-track {
+    height: 10px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: var(--neon-green);
+    box-shadow: var(--glow-green);
+    transition: width 0.5s ease;
+}
+
+.cyan-fill {
+    background: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.purple-fill {
+    background: var(--neon-purple);
+    box-shadow: 0 0 10px rgba(181, 138, 255, 0.4);
+}
+
+.analytics-row small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.analytics-note {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    margin-top: 25px;
+}
+
+
+/* ==========================================
+   08 / PACKET INSPECTOR
+========================================== */
+
+.packet-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.packet-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.packet-summary strong {
+    color: var(--neon-green);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.packet-field {
+    margin-top: 20px;
+}
+
+.packet-field h3 {
+    color: var(--neon-cyan);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.packet-field pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--neon-green);
+    background: #030809;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.packet-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.packet-field-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 15px;
+    padding: 14px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 255, 136, 0.1);
+    border-radius: 5px;
+}
+
+.packet-field-row strong {
+    color: var(--neon-cyan);
+    font-size: 11px;
+}
+
+.packet-field-row code {
+    color: var(--text);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    text-align: center;
+    padding: 35px 10px 10px;
+    margin-top: 35px;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    color: var(--neon-green);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+footer span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+@keyframes logAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes packetMove {
+    from { left: 0; }
+    to { left: calc(100% - 9px); }
+}
+
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #030708;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #087b51;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-green);
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1000px) {
+    body {
+        padding: 25px 3%;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        letter-spacing: 2px;
+    }
+
+    header p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .header-top {
+        gap: 10px;
+    }
+
+    .system-label,
+    .system-version {
+        font-size: 8px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .panel h2 {
+        font-size: 12px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .network-flow {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .network-node {
+        min-height: 125px;
+    }
+
+    .network-connection {
+        min-height: 35px;
+    }
+
+    .connection-line {
+        width: 2px;
+        height: 20px;
+        margin: auto;
+    }
+
+    .network-connection span {
+        margin-top: 4px;
+    }
+
+    .packet-dot {
+        display: none;
+    }
+
+    .packet-field-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .log-header,
+    .log-entry {
+        grid-template-columns: 65px minmax(0, 1fr) 75px;
+        gap: 7px;
+        font-size: 9px;
+    }
+
+    .packet-summary {
+        grid-template-columns: 1fr;
+    }
+}

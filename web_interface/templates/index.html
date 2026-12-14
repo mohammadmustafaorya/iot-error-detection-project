@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#05090b">
+
+    <title>IoT Error Detection | Network Command Center</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="header-top">
+        <span class="system-label">NETWORK SECURITY // COMMAND CENTER</span>
+        <span class="system-version">SYSTEM v2.0</span>
+    </div>
+
+    <h1>IoT ERROR DETECTION</h1>
+    <p>Sensor Network Monitoring System</p>
+
+    <span id="connection-status">SYSTEM READY</span>
+</header>
+
+<main>
+
+    <!-- 01 / SENSOR TRANSMISSION -->
+    <section class="panel">
+        <h2>01 / SENSOR TRANSMISSION</h2>
+
+        <label for="sensor-data">SENSOR DATA</label>
+        <textarea id="sensor-data">TEMP=28.5;HUM=65;AIR=42</textarea>
+
+        <label for="injection">ERROR INJECTION METHOD</label>
+        <select id="injection">
+            <option value="none">No Error</option>
+            <option value="bitflip">Bit Flip</option>
+            <option value="substitute">Character Substitution</option>
+            <option value="insert">Character Insertion</option>
+        </select>
+
+        <button id="transmit-btn" type="button">
+            TRANSMIT DATA
+        </button>
+    </section>
+
+
+    <!-- 02 / TRANSMISSION RESULTS -->
+    <section class="panel">
+        <h2>02 / TRANSMISSION RESULTS</h2>
+
+        <div class="result">
+            <h3>Original Data</h3>
+            <p id="original-data">Waiting for transmission...</p>
+        </div>
+
+        <div class="result">
+            <h3>Received Data</h3>
+            <p id="received-data">Waiting for transmission...</p>
+        </div>
+
+        <div class="result">
+            <h3>Error Information</h3>
+            <p id="error-info">No transmission yet.</p>
+        </div>
+
+        <div class="legend">
+            <span><i class="legend-red"></i> Changed / removed</span>
+            <span><i class="legend-green"></i> Inserted / replacement</span>
+        </div>
+    </section>
+
+
+    <!-- 03 / ERROR DETECTION -->
+    <section class="panel">
+        <h2>03 / ERROR DETECTION</h2>
+
+        <div class="detection-result">
+            <h3>Parity Bit</h3>
+            <p id="parity-result">Pending</p>
+            <small id="parity-detail">Awaiting analysis...</small>
+        </div>
+
+        <div class="detection-result">
+            <h3>2D Parity</h3>
+            <p id="two-d-result">Pending</p>
+            <small id="two-d-detail">Awaiting analysis...</small>
+        </div>
+
+        <div class="detection-result">
+            <h3>Hamming Code</h3>
+            <p id="hamming-result">Pending</p>
+            <small id="hamming-detail">Awaiting analysis...</small>
+        </div>
+
+        <div id="correction-report" class="correction-report">
+            Correction information will appear here.
+        </div>
+    </section>
+
+
+    <!-- 04 / LIVE TRANSMISSION LOG -->
+    <section class="panel">
+        <h2>04 / LIVE TRANSMISSION LOG</h2>
+
+        <div class="log-header">
+            <span>TIME</span>
+            <span>EVENT</span>
+            <span>STATUS</span>
+        </div>
+
+        <div id="transmission-log">
+            <div class="log-entry">
+                <span>--:--:--</span>
+                <span>System initialized</span>
+                <span class="log-success">READY</span>
+            </div>
+        </div>
+
+        <button id="clear-log-btn" class="secondary-button" type="button">
+            CLEAR LOG
+        </button>
+    </section>
+
+
+    <!-- 05 / LIVE STATISTICS -->
+    <section class="panel full-width">
+        <h2>05 / LIVE STATISTICS</h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label">TOTAL TRANSMISSIONS</span>
+                <strong id="total-transmissions">0</strong>
+                <span class="stat-subtitle">All completed tests</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">CLEAN PACKETS</span>
+                <strong id="clean-packets" class="green">0</strong>
+                <span class="stat-subtitle">Unmodified data</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">CORRUPTED PACKETS</span>
+                <strong id="corrupted-packets" class="red">0</strong>
+                <span class="stat-subtitle">Modified data</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">CORRUPTION RATE</span>
+                <strong id="corruption-rate">0%</strong>
+                <span class="stat-subtitle">Corrupted / total</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 06 / NETWORK VISUALIZATION -->
+    <section class="panel full-width">
+        <h2>06 / NETWORK PACKET FLOW</h2>
+
+        <p class="section-description">
+            Visual representation of the sensor-to-gateway-to-monitor
+            transmission process.
+        </p>
+
+        <div class="network-flow">
+
+            <div class="network-node" id="sensor-node">
+                <div class="node-icon">◉</div>
+                <strong>SENSOR</strong>
+                <small>CLIENT 01</small>
+                <span class="node-state">STANDBY</span>
+            </div>
+
+            <div class="network-connection">
+                <div class="connection-line"></div>
+                <span>TCP / 5000</span>
+                <i class="packet-dot"></i>
+            </div>
+
+            <div class="network-node" id="gateway-node">
+                <div class="node-icon">▣</div>
+                <strong>GATEWAY</strong>
+                <small>SERVER</small>
+                <span class="node-state">STANDBY</span>
+            </div>
+
+            <div class="network-connection">
+                <div class="connection-line"></div>
+                <span>TCP / 6000</span>
+                <i class="packet-dot"></i>
+            </div>
+
+            <div class="network-node" id="monitor-node">
+                <div class="node-icon">⌘</div>
+                <strong>MONITOR</strong>
+                <small>CLIENT 02</small>
+                <span class="node-state">STANDBY</span>
+            </div>
+
+        </div>
+
+        <p id="network-message" class="network-message">
+            NETWORK IDLE — WAITING FOR TRANSMISSION
+        </p>
+    </section>
+
+
+    <!-- 07 / PERFORMANCE ANALYTICS -->
+    <section class="panel full-width">
+        <h2>07 / DETECTION PERFORMANCE ANALYTICS</h2>
+
+        <p class="section-description">
+            Detection rates are calculated from your completed corrupted-packet tests.
+        </p>
+
+        <div class="analytics-list">
+
+            <div class="analytics-row">
+                <div class="analytics-heading">
+                    <strong>PARITY BIT</strong>
+                    <span id="parity-rate">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="parity-bar" class="progress-fill"></div>
+                </div>
+                <small id="parity-count">0 detected / 0 corrupted tests</small>
+            </div>
+
+            <div class="analytics-row">
+                <div class="analytics-heading">
+                    <strong>2D PARITY</strong>
+                    <span id="two-d-rate">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="two-d-bar" class="progress-fill cyan-fill"></div>
+                </div>
+                <small id="two-d-count">0 detected / 0 corrupted tests</small>
+            </div>
+
+            <div class="analytics-row">
+                <div class="analytics-heading">
+                    <strong>HAMMING CODE</strong>
+                    <span id="hamming-rate">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="hamming-bar" class="progress-fill purple-fill"></div>
+                </div>
+                <small id="hamming-count">0 detected / 0 corrupted tests</small>
+            </div>
+
+        </div>
+
+        <p class="analytics-note">
+            A detection is counted when the method reports an integrity error
+            on a corrupted packet. These are live dashboard test statistics,
+            not the research experiment results from the report.
+        </p>
+    </section>
+
+
+    <!-- 08 / PACKET INSPECTOR -->
+    <section class="panel full-width">
+        <h2>08 / PACKET INSPECTOR</h2>
+
+        <div class="packet-summary">
+            <div>
+                <span class="stat-label">SENSOR ID</span>
+                <strong id="packet-sensor">--</strong>
+            </div>
+
+            <div>
+                <span class="stat-label">PAYLOAD LENGTH</span>
+                <strong id="packet-length">0 BYTES</strong>
+            </div>
+        </div>
+
+        <div class="packet-field">
+            <h3>RAW PACKET</h3>
+            <pre id="packet-raw">Waiting for packet...</pre>
+        </div>
+
+        <div class="packet-field">
+            <h3>PACKET FIELDS</h3>
+            <div id="packet-fields" class="packet-fields">
+                No packet inspected yet.
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>IoT ERROR DETECTION SYSTEM // NETWORK MONITORING INTERFACE</p>
+    <span>DATA COMMUNICATIONS</span>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
